@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "docs/HANDOFF.md",
+      "section": "devices",
+      "scope": "支援手機、平板直橫向觸控與桌面滑鼠／鍵盤操作",
+      "reason": "全螢幕張拉整體懸浮雕塑需於雙端直橫向清晰呈現中央倒掛短承重鋼索、外圍三條平衡鋼索與無剛性接觸懸浮間隙",
+      "version": "R219 r3"
+    },
+    {
+      "id": "immersive-tensegrity",
+      "kind": "approved",
+      "source": "docs/HANDOFF.md",
+      "section": "immersive-tensegrity",
+      "scope": "3/4 美術館視角對向拉絲懸臂、中央承重短鋼索與外圍三平衡鋼索、真實六自由度單向張力（下壓鬆弛微彎、放手彈性回彈）與撥弦震顫泛音，控制項收進問號彈窗",
+      "reason": "忠實呈現反重力張拉整體力學奇觀與親手按壓回彈、撥動緊繃鋼索的療癒物理手感",
+      "version": "v001"
+    },
+    {
+      "id": "real-backdrop-framing",
+      "kind": "approved",
+      "source": "docs/HANDOFF.md",
+      "section": "real-backdrop-framing",
+      "scope": "問號選單匯入或拖放／貼上實景桌面照片、金屬懸臂與台面環境色溫反射、無縫透明承影桌面與借位構圖鎖定",
+      "reason": "讓反重力懸浮台真實座落於使用者書桌照片上且按壓台面與撥弦 100% 精準零誤觸",
+      "version": "v001"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "press-twist-pluck",
+      "name": "親手下壓、側推或水平扭轉上層懸浮台觀察外圍鋼索鬆弛與六自由度彈性回彈，或橫滑掠過四條鋼索撥弦共鳴",
+      "sources": [
+        "devices",
+        "immersive-tensegrity"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              430,
+              932
+            ]
+          },
+          "dpr": [
+            1,
+            2
+          ],
+          "minimum": "單指可精準按壓扭轉上層懸浮台或滑過任一鋼索撥弦，上下三角台面與四條細鋼索抗鋸齒清晰不裁切",
+          "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 透視懸臂與二次曲線鬆弛鋼索繪製並維持相同六自由度物理",
+          "reason": "手機直握單手按壓解壓與撥弦把玩主力情境"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [
+              740,
+              360
+            ],
+            "sample": [
+              844,
+              390
+            ],
+            "max": [
+              1366,
+              1024
+            ]
+          },
+          "dpr": [
+            1,
+            2
+          ],
+          "minimum": "橫向視窗下頂部浮動台面最高回彈點與底座柔影皆完整入鏡零裁切",
+          "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 擬真繪製",
+          "reason": "手機與平板橫放桌面擺飾展示主力情境"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [
+              640,
+              480
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
+          },
+          "dpr": [
+            1,
+            2
+          ],
+          "minimum": "滑鼠按壓扭轉／橫滑撥弦或鍵盤空白鍵／F／C／1–4／M 皆可完整操作回彈、材質切換、靜止與張力共鳴音",
+          "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 擬真繪製",
+          "reason": "桌面瀏覽器把玩與工作陪伴主力情境"
+        }
+      ]
+    },
+    {
+      "id": "chrome-settings",
+      "name": "喚回沉浸頂列並操作問號彈窗內的實景桌面匯入與構圖鎖定、輕壓回彈、三種雕塑材質工藝、歸於靜止、鋼索共鳴音、18 語系、分享與離線下載",
+      "sources": [
+        "devices",
+        "immersive-tensegrity",
+        "real-backdrop-framing"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              430,
+              932
+            ]
+          },
+          "dpr": [
+            1,
+            2
+          ],
+          "minimum": "輕點空白背景可喚回或隱藏 48px 頂列，彈窗內所有按鈕熱區 ≥ 44px 無遮擋且支援阿拉伯文 RTL",
+          "fallback": "不支援全螢幕時自動隱藏全螢幕按鈕（R188）",
+          "reason": "行動端頂列喚醒與設定可達性驗收（R243/R244）"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [
+              640,
+              480
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
+          },
+          "dpr": [
+            1,
+            2
+          ],
+          "minimum": "滑鼠移近頂緣、點擊空白處或按 Tab／?／Esc 均可喚回頂列，關閉彈窗後空白鍵不誤觸重開",
+          "fallback": "剪貼簿受限時分享提供模態內文字複製備援並還原焦點（R259）",
+          "reason": "桌面端鍵鼠無障礙喚醒與設定驗收"
+        }
+      ]
+    }
+  ]
+}

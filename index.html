@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#e6e3dc">
+  <meta name="description" content="Tensegrity Table — an anti-gravity floating architectural sculpture suspended in pure cable tension by one central hanging tendon and three perimeter steel wires.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tensegrity Table">
+  <meta property="og:description" content="Tensegrity Table — an anti-gravity floating architectural sculpture suspended in pure cable tension by one central hanging tendon and three perimeter steel wires.">
+  <title>Tensegrity Table</title>
+  <script>
+    (() => {
+      const titles = {
+        en: 'Tensegrity Table',
+        'zh-TW': '\u5f35\u62c9\u6574\u9ad4\u61f8\u6d6e\u53f0',
+        'zh-CN': '\u5f20\u62c9\u6574\u4f53\u60ac\u6d6e\u53f0',
+        ja: '\u30c6\u30f3\u30bb\u30b0\u30ea\u30c6\u30a3\u6d6e\u904a\u53f0',
+        ko: '\ud150\uc138\uadf8\ub9ac\ud2f0 \uacf5\uc911\ubd80\uc591 \ud14c\uc774\ube14',
+        es: 'Mesa de Tensegridad',
+        pt: 'Mesa de Tensegridade',
+        fr: 'Table de Tens\u00e9grit\u00e9',
+        de: 'Tensegrity-Schwebetisch',
+        it: 'Tavolo a Tensegrit\u00e0',
+        ru: '\u0422\u0435\u043d\u0441\u0435\u0433\u0440\u0438\u0442\u0438-\u0441\u0442\u043e\u043b\u0438\u043a',
+        tr: 'Tensegriti Sehpas\u0131',
+        ar: '\u0645\u0646\u0636\u062f\u0629 \u0627\u0644\u062a\u0646\u0633\u063a\u0631\u064a\u062a\u064a \u0627\u0644\u0645\u0639\u0644\u0651\u0642\u0629',
+        hi: '\u091f\u0947\u0928\u094d\u0938\u0947\u0917\u094d\u0930\u093f\u091f\u0940 \u092b\u094d\u0932\u094b\u091f\u093f\u0902\u0917 \u091f\u0947\u092c\u0932',
+        bn: '\u099f\u09c7\u09a8\u09b8\u09c7\u0997\u09cd\u09b0\u09bf\u099f\u09bf \u09ad\u09be\u09b8\u09ae\u09be\u09a8 \u099f\u09c7\u09ac\u09bf\u09b2',
+        id: 'Meja Tensegritas',
+        vi: 'B\u00e0n Treo Tensegrity',
+        th: '\u0e42\u0e15\u0e4a\u0e30\u0e25\u0e2d\u0e22\u0e15\u0e31\u0e27\u0e40\u0e17\u0e19\u0e40\u0e0b\u0e01\u0e23\u0e34\u0e15\u0e35'
+      };
+      const match = tag => {
+        if (!tag || typeof tag !== 'string') return '';
+        const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+        if (base === 'zh') {
+          if (parts.includes('hant')) return 'zh-TW';
+          if (parts.includes('hans')) return 'zh-CN';
+          return parts.some(p => p === 'tw' || p === 'hk' || p === 'mo') ? 'zh-TW' : 'zh-CN';
+        }
+        return Object.prototype.hasOwnProperty.call(titles, base) ? base : '';
+      };
+      let code = '';
+      try { code = match(new URLSearchParams(location.search).get('lang')); } catch {}
+      if (!code) {
+        try { code = match(localStorage.getItem('tensegrity-table.language')); } catch {}
+      }
+      if (!code) {
+        try {
+          const primary = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          code = match(primary);
+        } catch {}
+      }
+      code = code || 'en';
+      document.documentElement.lang = code;
+      document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.dataset.bootTitle = titles[code] || titles.en;
+      document.title = titles[code] || titles.en;
+    })();
+  </script>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./real-backdrop.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main id="viewport">
+    <canvas id="stage" role="img" aria-label="Tensegrity Table" aria-describedby="srStageDesc"></canvas>
+    <p id="srStageDesc" class="sr-only" data-text="stageAria">Tensegrity Table anti-gravity floating desk sculpture suspended by one central short load-bearing steel cable and three outer stabilizing tension cables. Press, tilt, or twist the floating top table, or swipe across any steel cable to pluck it.</p>
+    <header id="chrome">
+      <div class="brand-cluster">
+        <strong id="appTitle" data-text="title">Tensegrity Table</strong>
+        <script>
+          (() => {
+            const t = document.documentElement.dataset.bootTitle;
+            if (t) document.getElementById('appTitle').textContent = t;
+          })();
+        </script>
+        <span class="meta-line" dir="ltr"><small id="version">v001</small> <small class="byline">by TaiOne</small></span>
+      </div>
+      <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+    </header>
+    <noscript>
+      <p class="noscript-card">Tensegrity Table requires JavaScript and WebGL or Canvas to simulate the floating cable-tension sculpture.</p>
+    </noscript>
+  </main>
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <div class="dialog-title-wrap">
+        <h2 id="guide" data-text="help">Help</h2>
+        <span class="dialog-meta" dir="ltr"><span id="dialogVersion">v001</span> by TaiOne</span>
+      </div>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="control-list">
+      <button id="pluckBtn" class="control-btn" type="button">
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v11M8 11l4 4 4-4"></path>
+            <path d="M5 19h14"></path>
+          </svg>
+          <span data-text="pluckAction">Press &amp; rebound</span>
+        </span>
+      </button>
+      <button id="finishBtn" class="control-btn" type="button">
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3L4 8l8 5 8-5-8-5z"></path>
+            <path d="M4 15l8 5 8-5"></path>
+          </svg>
+          <span data-text="finishLabel">Sculpture finish</span>
+        </span>
+        <span id="finishState" class="state-pill" data-text="finishSilver">CNC Silver &amp; Black</span>
+      </button>
+      <button id="calmBtn" class="control-btn" type="button">
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19h14M5 7h14M12 10v4"></path>
+          </svg>
+          <span data-text="calmAction">Settle equilibrium</span>
+        </span>
+      </button>
+      <button id="soundBtn" class="control-btn" type="button" aria-pressed="true">
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6.5 9H3v6h3.5L11 19V5z"></path>
+            <path id="soundWave1" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path id="soundWave2" d="M18.5 6a8.5 8.5 0 0 1 0 12"></path>
+            <path id="soundSlash" d="M16 9l5 6M21 9l-5 6" hidden></path>
+          </svg>
+          <span data-text="soundLabel">Cable tension resonance</span>
+        </span>
+        <span id="soundState" class="state-pill" data-text="soundOn">On</span>
+      </button>
+      <button id="fullscreenBtn" class="control-btn" type="button" hidden>
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          <span id="fullscreenLabel" data-text="fullscreenEnter">Full screen</span>
+        </span>
+      </button>
+    </div>
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+    <button id="share" type="button" data-text="share">Share</button>
+    <section class="guide-box">
+      <h3 data-text="guideTitle">How to interact</h3>
+      <p data-text="guideBody">Press down, push sideways, or twist the upper floating platform: watch the three outer stabilizing cables slacken while the central hanging tendon carries the load, then release for an elastic six-degree-of-freedom rebound. Swipe across any of the four braided steel cables to pluck a tensioned harmonic shimmer. Tap empty space anytime to show or hide the top bar. You can also import a real desk photo in Help (or drag and paste an image), then use “Adjust framing” to lock the sculpture onto your desk.</p>
+      <p class="guide-note" data-text="audioHint">Keys: Space presses &amp; rebounds, F cycles sculpture finish, C settles equilibrium, 1–4 plucks cables, M toggles resonance sound.</p>
+    </section>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="tensegrity-table.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=tensegrity-table&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
