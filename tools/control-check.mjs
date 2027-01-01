@@ -1,3 +1,58 @@
+export async function checkBackdropFiles(page,label){
+  const files=await page.$$('body > input[type=file][accept="image/*"]');
+  if(files.length!==2)throw Error('expected picker and camera inputs');
+  const mobile=await page.evaluate(()=>('ontouchstart' in window)||navigator.maxTouchPoints>0);
+  const dialog=page.locator('#helpDialog');
+  const wasOpen=await dialog.isVisible();
+  const actions=dialog.locator('#realBackdropSection .rb-actions > button');
+  const remove=actions.nth(3);
+  const opts={timeout:10000};
+  if(!wasOpen){
+    await page.keyboard.press('Tab');
+    await page.locator('#help').click(opts);
+  }
+  try{
+    await dialog.waitFor({state:'visible',...opts});
+    if(await actions.count()!==4)throw Error('photo controls missing');
+    if(await actions.nth(1).isVisible()!==mobile)throw Error('incorrect camera availability');
+    const image=await page.evaluate(()=>{
+      const c=document.createElement('canvas');
+      c.width=320;c.height=240;
+      const ctx=c.getContext('2d');
+      ctx.fillStyle='#8bd8e0';ctx.fillRect(0,0,320,240);
+      ctx.fillStyle='#24404c';ctx.fillRect(0,140,320,100);
+      return c.toDataURL().split(',')[1];
+    });
+    const covered=[];
+    for(const file of files){
+      const capture=await file.getAttribute('capture');
+      if(capture!==null&&capture!=='environment')throw Error('unexpected capture value');
+      const camera=capture==='environment';
+      if(camera&&!mobile){
+        if(!await actions.nth(1).evaluate(e=>e.hidden))throw Error('camera exposed on desktop');
+        continue;
+      }
+      const trigger=actions.nth(camera?1:0);
+      const [chooser]=await Promise.all([page.waitForEvent('filechooser',opts),trigger.click(opts)]);
+      if(!await chooser.element().evaluate((e,f)=>e===f,file))throw Error('wrong photo input');
+      await chooser.setFiles({name:'test.png',mimeType:'image/png',buffer:Buffer.from(image,'base64')});
+      await remove.waitFor({state:'visible',...opts});
+      await actions.nth(2).click(opts);
+      await page.locator('.rb-hud .rb-primary').click(opts);
+      await page.keyboard.press('Tab');
+      await page.locator('#help').click(opts);
+      await remove.click(opts);
+      await remove.waitFor({state:'hidden',...opts});
+      covered.push(camera?'camera':'picker');
+    }
+    if(covered.sort().join(',')!==(mobile?'camera,picker':'picker'))throw Error('incomplete chooser coverage');
+    console.log(label,'import, frame and remove passed',covered.join(','));
+    return files;
+  }finally{
+    if(!wasOpen&&await dialog.isVisible())await page.locator('#close').click(opts);
+  }
+}
+
 // R243: closed descendants can have a nonzero rect in Chrome.
 function rendered(el){
   if(el.closest('dialog:not([open])'))return false;
@@ -8,12 +63,14 @@ function rendered(el){
 }
 
 async function checkFiles(page,failures,label){
+  const tested=await checkBackdropFiles(page,label);
   for(const button of await page.$$('[data-smoke-file]')){
     if(await button.evaluate(rendered)&&await button.isVisible()&&
        !await button.evaluate(e=>document.getElementById(e.dataset.smokeFile)?.type==='file'))
       failures.push('['+label+'] UNKNOWN FILE TRIGGER');
   }
   for(const file of await page.$$('input[type=file]:not(:disabled)')){
+    if(await file.evaluate((e,inputs)=>inputs.includes(e),tested))continue;
     if(!await file.evaluate(rendered))continue;
     const hidden=await file.evaluate(el=>{
       const r=el.getBoundingClientRect(),s=getComputedStyle(el);
